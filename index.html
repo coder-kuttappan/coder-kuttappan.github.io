@@ -16,194 +16,414 @@
     <meta name="twitter:image" content="https://coderkuttappan.com/og-image.jpg">
     <link rel="canonical" href="https://coderkuttappan.com">
     <meta name="google-site-verification" content="eNmP6IuKCpaQO_ytAbOWf5EhNzWJUzBv61nENES2N0s" />
-    <meta name="theme-color" content="#fff">
+    <meta name="theme-color" content="#e63a2e">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='70' font-family='Verdana'>CK</text></svg>">
+    <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>
         (function() {
             var t = localStorage.getItem('ck-theme');
             var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
             if (dark) {
                 document.documentElement.classList.add('dark');
-                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1C1C1E');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#3a0f0c');
             }
         })();
     </script>
     <style>
+        /* Fonts are self-hosted so no visitor request goes to a font service. Both are SIL Open Font License. */
+        @font-face {
+            font-family: 'Anek Latin';
+            src: url(fonts/anek-latin.woff2) format('woff2');
+            font-weight: 400 800;
+            font-stretch: 75% 125%;
+            font-display: swap;
+        }
+
         :root {
-            --bg: #fff;
-            --text: #333;
-            --text-body: #444;
-            --text-muted: #666;
-            --text-faded: #999;
-            --link: #3273dc;
-            --border: #ddd;
+            --outer: #e63a2e;
+            --paper: #fbfbf7;
+            --panel: #fff;
+            --ink: #151515;
+            --line: #151515;
+            --link: #c22d22;
+            --focus: #1d4ed8;
+            --yellow: #ffd400;
+            --dots: rgba(21,21,21,.13);
+            --name-red: #b01d17;
+            --black: #151515;
         }
         html.dark {
-            --bg: #1C1C1E;
-            --text: #F5F5F4;
-            --text-body: #D1D5DB;
-            --text-muted: #9CA3AF;
-            --text-faded: #6B7280;
-            --link: #6DB8BA;
-            --border: #3A3A3C;
+            --outer: #3a0f0c;
+            --paper: #34302b;
+            --panel: #272522;
+            --ink: #f3efe6;
+            --line: #000;
+            --link: #ff8a7f;
+            --focus: #8ab4ff;
+            /* Same yellow, a notch deeper so it doesn't glare at night */
+            --yellow: #e2b400;
+            --dots: rgba(21,21,21,.08);
+            --name-red: #8a130e;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         body {
-            font-family: Verdana, Geneva, sans-serif;
-            max-width: 640px;
+            font-family: 'Anek Latin', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.5;
+            color: var(--ink);
+            background: var(--outer);
+            padding: 32px;
+        }
+        a { color: inherit; }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
+        }
+
+        .page {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 40px 20px;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--bg);
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-        h1 {
-            font-size: 2em;
-            margin-bottom: 4px;
-        }
-        .header-row {
+            background: var(--paper);
+            border: 5px solid var(--line);
+            padding: 14px;
             display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Header strip: the character leads */
+        .top {
+            border: 5px solid var(--line);
+            background-color: var(--yellow);
+            background-image: radial-gradient(var(--dots) 1.5px, transparent 1.7px);
+            background-size: 10px 10px;
+            color: var(--black);
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr) auto;
+            gap: 14px 28px;
+            align-items: center;
+            padding: 16px 20px;
+        }
+        .avatar {
+            display: block;
+            width: 150px;
+            height: 150px;
+            border: 4px solid var(--black);
+        }
+        .top h1 {
+            font-stretch: 125%;
+            font-weight: 800;
+            font-size: clamp(40px, 4.4vw, 64px);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .top h1 span { color: var(--name-red); }
+        .tagline {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+        .avatar { grid-row: 1 / 3; align-self: center; }
+        .mid { grid-column: 2; grid-row: 1; align-self: end; }
+        #theme-toggle { grid-column: 3; grid-row: 1; }
+        .intro {
+            grid-column: 2 / -1;
+            grid-row: 2;
+            align-self: start;
+            font-size: 15.5px;
+            max-width: 62ch;
         }
         #theme-toggle {
-            background: none; border: 1px solid var(--border);
-            color: var(--text-muted);
-            width: 36px; height: 36px; border-radius: 8px;
-            cursor: pointer; font-size: 18px;
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; margin-top: 6px;
-            transition: border-color 0.2s ease;
+            align-self: start;
+            width: 44px;
+            height: 44px;
+            border: 3px solid var(--black);
+            border-radius: 8px;
+            background: var(--yellow);
+            color: var(--black);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        #theme-toggle:hover { border-color: var(--text-muted); }
-        .tagline {
-            color: var(--text-muted);
-            margin-bottom: 8px;
+        #theme-toggle:hover { background: #fff; }
+        #theme-toggle svg { width: 20px; height: 20px; }
+        #theme-toggle .icon-sun { display: none; }
+        html.dark #theme-toggle .icon-sun { display: block; }
+        html.dark #theme-toggle .icon-moon { display: none; }
+
+        .bar {
+            background: var(--black);
+            color: var(--yellow);
+            font-stretch: 110%;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 8px 16px;
         }
-        .intro {
-            margin-bottom: 32px;
+
+        /* Tool panels */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
         }
-        hr {
-            border: none;
-            border-top: 1px solid var(--border);
-            margin: 32px 0;
+        .panel {
+            border: 5px solid var(--line);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: var(--panel);
         }
-        h2 {
-            font-size: 1.1em;
-            margin-bottom: 4px;
+        .no {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            z-index: 1;
+            background: var(--black);
+            color: #fff;
+            font-weight: 800;
+            font-stretch: 75%;
+            font-size: 20px;
+            padding: 2px 10px;
         }
-        h2 a {
-            color: var(--text);
+        .shot { display: block; border-bottom: 5px solid var(--line); }
+        .shot img.fit { object-fit: contain; object-position: center; }
+        /* Tools that have a dark mode get a dark preview; hidden lazy images aren't downloaded */
+        .shot .d { display: none; }
+        html.dark .shot .d { display: block; }
+        html.dark .shot .l { display: none; }
+        .shot img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1200 / 630;
+            object-fit: cover;
+            object-position: top;
+            background: #fff;
+        }
+        .txt { padding: 16px 18px 20px; }
+        .panel h3 {
+            font-stretch: 110%;
+            font-weight: 800;
+            font-size: 23px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+        .panel h3 a {
+            text-decoration: underline;
+            text-decoration-color: var(--outer);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 5px;
+        }
+        html.dark .panel h3 a { text-decoration-color: var(--link); }
+        .panel h3 a:hover { text-decoration-color: var(--ink); }
+        .url {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            column-gap: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--link);
+            margin-top: 8px;
+        }
+        .src {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--ink);
+            text-underline-offset: 3px;
+        }
+        .src svg { width: 15px; height: 15px; flex: none; }
+        .src:hover { color: var(--link); }
+        .panel p:not(.url) { font-size: 15.5px; margin-top: 8px; text-wrap: pretty; }
+
+        footer {
+            grid-column: 1 / -1;
+            border: 5px solid var(--line);
+            background: var(--black);
+            color: #fff;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+        }
+        .hello {
+            color: var(--yellow);
+            font-stretch: 110%;
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .contact { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .contact li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+        .contact a {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            font-size: 17px;
+            font-weight: 600;
             text-decoration: none;
         }
-        h2 a:hover {
-            text-decoration: underline;
+        .contact a span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+        .contact a:hover { color: var(--yellow); }
+        .contact svg { width: 22px; height: 22px; flex: none; }
+        .aside { font-size: 14px; color: #cfcac0; }
+
+        .txt { min-width: 0; }
+        .url, footer { overflow-wrap: anywhere; }
+        .contact a span { min-width: 0; }
+
+        @media (min-width: 901px) {
+            footer { grid-column: auto; }
         }
-        .app-link {
-            font-size: 0.85em;
-            margin-bottom: 8px;
+        @media (max-width: 900px) {
+            body { padding: 10px; }
+            .page { padding: 10px; border-width: 4px; }
+            .grid { grid-template-columns: minmax(0, 1fr); }
+            .url { font-size: 14px; }
+            .url a { padding: 6px 0; }
         }
-        .app-link a {
-            color: var(--link);
+        @media (min-width: 600px) and (max-width: 900px) {
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            footer { grid-column: auto; }
         }
-        .app {
-            margin-bottom: 32px;
+        @media (min-width: 641px) and (max-width: 900px) {
+            .top { grid-template-columns: 110px minmax(0, 1fr) auto; gap: 10px 20px; }
+            .avatar { width: 110px; height: 110px; }
+            .top h1 { font-size: 34px; white-space: normal; }
         }
-        .app p {
-            color: var(--text-body);
+        @media (max-width: 640px) {
+            .top { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px; }
+            .avatar { width: 64px; height: 64px; border-width: 3px; grid-row: 1; }
+            .mid { display: contents; }
+            .top h1 { grid-column: 2; grid-row: 1; align-self: center; font-size: clamp(21px, 7vw, 28px); font-stretch: 105%; white-space: normal; }
+            #theme-toggle { grid-row: 1; align-self: center; }
+            .tagline { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; font-size: 15px; }
+            .intro { grid-column: 1 / -1; grid-row: 3; font-size: 14.5px; }
         }
-        .section-title {
-            font-size: 0.85em;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-faded);
-            margin-bottom: 16px;
-        }
-        .coming-soon p {
-            color: var(--text-muted);
-        }
-        footer {
-            color: var(--text-faded);
-            font-size: 0.85em;
-        }
-        footer a {
-            color: var(--text-faded);
+        @media (max-width: 380px) {
+            body { padding: 6px; }
+            .page { padding: 8px; }
+            .top { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; padding: 10px; }
+            .avatar { width: 56px; height: 56px; }
+            .top h1 { font-stretch: 90%; }
+            footer { padding: 18px 14px; }
+            .contact a { font-size: 15px; gap: 10px; }
+            .url { font-size: 12.5px; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="header-row">
-            <h1>Coder Kuttappan</h1>
-            <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
-        </div>
-        <p class="tagline"><em>The programmer you deserved, but not the one you paid for.</em></p>
-        <br>
-        <p class="intro">I build small, free and open-source tools that do one thing well. No accounts, no tracking, no monetization strategy (even if I tried).</p>
-    </header>
+    <div class="page">
+        <header class="top">
+            <img class="avatar" src="avatar.jpg" width="150" height="150" alt="Cartoon of Coder Kuttappan at a computer">
+            <div class="mid">
+                <h1>Coder <span>Kuttappan</span></h1>
+                <p class="tagline">The programmer you deserved, but not the one you paid for.</p>
+            </div>
+            <p class="intro">Small, free, open-source tools that do one thing well. No accounts, no tracking, no monetization strategy (even if I tried).</p>
+            <button id="theme-toggle" onclick="toggleTheme()" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+        </header>
 
-    <hr>
+        <h2 class="bar">Things I Made</h2>
 
-    <p class="section-title">Things I Made</p>
+        <main class="grid">
+            <article class="panel">
+                <span class="no" aria-hidden="true">1</span>
+                <a class="shot" href="https://buyvsrent.coderkuttappan.com" tabindex="-1" aria-hidden="true"><img class="fit" src="img/buyvsrent.jpg" width="960" height="504" alt="" loading="lazy"></a>
+                <div class="txt">
+                    <h3><a href="https://buyvsrent.coderkuttappan.com">Buy vs Rent</a></h3>
+                    <p class="url"><span>buyvsrent.coderkuttappan.com</span> <a class="src" href="https://github.com/coder-kuttappan/bangalore-buy-vs-rent"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>source</a></p>
+                    <p>Which bondage suits you &ndash; EMI or rent? Honest data, no 2.5 BHK rounded to 3.</p>
+                </div>
+            </article>
 
-    <div class="app">
-        <h2><a href="https://buyvsrent.coderkuttappan.com">Buy vs Rent Bangalore</a></h2>
-        <p class="app-link"><a href="https://buyvsrent.coderkuttappan.com">buyvsrent.coderkuttappan.com</a></p>
-        <p>If every family function ends with &ldquo;so, when are you buying a flat?&rdquo; and your landlord just raised the rent again &ndash; this is for you. Pick your area and see how many years until buying actually beats renting, with the EMI, stamp duty, taxes and what you'd do with the money renting saves all counted. And no broker trying to sell you a 2.5 BHK rounded up to a 3.</p>
+            <article class="panel">
+                <span class="no" aria-hidden="true">2</span>
+                <a class="shot" href="https://whenda.coderkuttappan.com" tabindex="-1" aria-hidden="true"><img class="l" src="img/whenda.jpg" width="960" height="504" alt="" loading="lazy"><img class="d" src="img/whenda-dark.jpg" width="960" height="504" alt="" loading="lazy"></a>
+                <div class="txt">
+                    <h3><a href="https://whenda.coderkuttappan.com">When Da?</a></h3>
+                    <p class="url"><span>whenda.coderkuttappan.com</span> <a class="src" href="https://github.com/coder-kuttappan/whenda"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>source</a></p>
+                    <p>A task timer for the time-blind. Lie to yourself better tomorrow.</p>
+                </div>
+            </article>
+
+            <article class="panel">
+                <span class="no" aria-hidden="true">3</span>
+                <a class="shot" href="https://whosbombingwho.coderkuttappan.com" tabindex="-1" aria-hidden="true"><img src="img/whosbombingwho.jpg" width="960" height="504" alt="" loading="lazy"></a>
+                <div class="txt">
+                    <h3><a href="https://whosbombingwho.coderkuttappan.com">Who's Bombing Who?</a></h3>
+                    <p class="url"><span>whosbombingwho.coderkuttappan.com</span> <a class="src" href="https://github.com/coder-kuttappan/whos-bombing-who"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>source</a></p>
+                    <p>A world map with helpfully color-coded dots that pulse when you need to panic.</p>
+                </div>
+            </article>
+
+            <article class="panel">
+                <span class="no" aria-hidden="true">4</span>
+                <a class="shot" href="https://timesince.coderkuttappan.com" tabindex="-1" aria-hidden="true"><img class="l" src="img/timesince.jpg" width="960" height="504" alt="" loading="lazy"><img class="d" src="img/timesince-dark.jpg" width="960" height="504" alt="" loading="lazy"></a>
+                <div class="txt">
+                    <h3><a href="https://timesince.coderkuttappan.com">Time Since</a></h3>
+                    <p class="url"><span>timesince.coderkuttappan.com</span> <a class="src" href="https://github.com/coder-kuttappan/time-since"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>source</a></p>
+                    <p>How long since you did the thing, no notifications. Yes, 6 months since you saw a dumbbell.</p>
+                </div>
+            </article>
+
+            <article class="panel">
+                <span class="no" aria-hidden="true">5</span>
+                <a class="shot" href="https://pasteclean.coderkuttappan.com" tabindex="-1" aria-hidden="true"><img class="l" src="img/pasteclean.jpg" width="960" height="504" alt="" loading="lazy"><img class="d" src="img/pasteclean-dark.jpg" width="960" height="504" alt="" loading="lazy"></a>
+                <div class="txt">
+                    <h3><a href="https://pasteclean.coderkuttappan.com">Paste Clean</a></h3>
+                    <p class="url"><span>pasteclean.coderkuttappan.com</span> <a class="src" href="https://github.com/coder-kuttappan/pasteclean"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>source</a></p>
+                    <p>Copy-paste from MS Word to Outlook without pulling your hair out at 11 pm.</p>
+                </div>
+            </article>
+
+            <footer>
+                <h2 class="hello">Say hello, da</h2>
+                <ul class="contact">
+                    <li><a href="mailto:hello@coderkuttappan.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>hello@coderkuttappan.com</span></a></li>
+                    <li><a href="https://github.com/coder-kuttappan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg><span>coder-kuttappan</span></a></li>
+                    <li><a href="https://x.com/CoderKuttappan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z"/></svg><span>@CoderKuttappan</span></a> <span class="aside">(unloved, unbroken)</span></li>
+                </ul>
+            </footer>
+        </main>
     </div>
-
-    <div class="app">
-        <h2><a href="https://whenda.coderkuttappan.com">When Da?</a></h2>
-        <p class="app-link"><a href="https://whenda.coderkuttappan.com">whenda.coderkuttappan.com</a></p>
-        <p>If "this will take 20 minutes" is the biggest lie you tell yourself every day &ndash; this is for you. A task timer for the time-blind: list what you need to do, guess how long each thing takes, and it counts you down task by task and answers the one question your to-do list never will: <em>when will I actually be done?</em> Lock in the school pickup and the 4 PM meeting, and your day flows around them. It beeps with increasing desperation as you run over, and it remembers what things <em>actually</em> took &mdash; so tomorrow's lies can be smaller.</p>
-    </div>
-
-    <div class="app">
-        <h2><a href="https://whosbombingwho.coderkuttappan.com">Who's Bombing Who?</a></h2>
-        <p class="app-link"><a href="https://whosbombingwho.coderkuttappan.com">whosbombingwho.coderkuttappan.com</a></p>
-        <p>If you wake up bleary-eyed, open your phone, and ask this every day with a sudden spike in anxiety &ndash; this is for you. A world map with conflicts marked and color-coded dots that pulse when you need to panic. Also covers the conflicts your news feed buries because they're not trendy enough. If you get offended by anything, blame Google's Gemini &mdash; it wrote the summaries, not me.</p>
-    </div>
-
-    <div class="app">
-        <h2><a href="https://timesince.coderkuttappan.com">Time Since</a></h2>
-        <p class="app-link"><a href="https://timesince.coderkuttappan.com">timesince.coderkuttappan.com</a></p>
-        <p>How long since you called your parents? Went to the gym? Watered that plant?</p>
-        <p>If the only habit your habit tracker helped you develop is anxiety, and your to-do list reminds you of your mean 7th grade teacher &ndash; this is for you. A quiet counter you install once and forget about. Put in when you did the thing, and see how long it's been. You decide what to do with that information &ndash; no pressure, no notifications.</p>
-    </div>
-
-    <div class="app">
-        <h2><a href="https://pasteclean.coderkuttappan.com">Paste Clean</a></h2>
-        <p class="app-link"><a href="https://pasteclean.coderkuttappan.com">pasteclean.coderkuttappan.com</a></p>
-        <p>If you've wondered why you can't copy-paste from Word to Outlook in 2026, in the age of AI, without all hell breaking loose &ndash; this is for you. Word, Gmail, Outlook, Excel, WhatsApp &mdash; whatever it is, copy what you need to, paste into the format you need, then send it on its way.</p>
-    </div>
-
-    <hr>
-
-    <footer>
-        <p>Email: <a href="mailto:hello@coderkuttappan.com">hello@coderkuttappan.com</a></p>
-        <p>GitHub: <a href="https://github.com/coder-kuttappan">coder-kuttappan</a></p>
-        <p>X: <a href="https://x.com/CoderKuttappan">@CoderKuttappan</a> (unloved, unbroken)</p>
-    </footer>
 
     <script>
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        function setThemeColor(isDark) {
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#3a0f0c' : '#e63a2e');
+        }
         function updateToggleIcon() {
             var btn = document.getElementById('theme-toggle');
-            btn.textContent = document.documentElement.classList.contains('dark') ? '\u2600' : '\u263E';
+            btn.setAttribute('aria-pressed', document.documentElement.classList.contains('dark') ? 'true' : 'false');
         }
         function toggleTheme() {
             var isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('ck-theme', isDark ? 'dark' : 'light');
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#1C1C1E' : '#fff');
+            // Picking the same mode as the system hands control back to the system.
+            if (isDark === systemDark.matches) localStorage.removeItem('ck-theme');
+            else localStorage.setItem('ck-theme', isDark ? 'dark' : 'light');
+            setThemeColor(isDark);
             updateToggleIcon();
         }
         updateToggleIcon();
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        systemDark.addEventListener('change', function(e) {
             if (!localStorage.getItem('ck-theme')) {
-                if (e.matches) document.documentElement.classList.add('dark');
-                else document.documentElement.classList.remove('dark');
-                document.querySelector('meta[name="theme-color"]').setAttribute('content', e.matches ? '#1C1C1E' : '#fff');
+                document.documentElement.classList.toggle('dark', e.matches);
+                setThemeColor(e.matches);
                 updateToggleIcon();
             }
         });
