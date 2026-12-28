@@ -31,18 +31,18 @@
 </script>
 <style>
 @font-face { font-family: 'Anek Latin'; src: url(../fonts/anek-latin.woff2) format('woff2'); font-weight: 400 800; font-stretch: 75% 125%; font-display: swap; }
-:root { --outer: #e63a2e; --paper: #fbfbf7; --panel: #fff; --ink: #151515; --line: #151515; --focus: #1d4ed8; --yellow: #ffd400; --dots: rgba(21,21,21,.13); --name-red: #b01d17; --black: #151515; }
-html.dark { --outer: #3a0f0c; --paper: #34302b; --panel: #272522; --ink: #f3efe6; --line: #000; --focus: #8ab4ff; --yellow: #e2b400; --dots: rgba(21,21,21,.08); --name-red: #8a130e; }
+:root { --outer: #e63a2e; --paper: #fbfbf7; --panel: #fff; --ink: #151515; --line: #151515; --focus: #1d4ed8; --yellow: #ffd400; --dots: rgba(21,21,21,.13); --name-red: #b01d17; --black: #151515; --hair: #d9d5ca; }
+html.dark { --outer: #3a0f0c; --paper: #34302b; --panel: #272522; --ink: #f3efe6; --line: #000; --focus: #8ab4ff; --yellow: #e2b400; --dots: rgba(21,21,21,.08); --name-red: #8a130e; --hair: #4a453e; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font: 400 18px/1.5 'Anek Latin', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); background: var(--outer); padding: 32px; }
 ::selection { background: var(--black); color: #ffd400; }
 a { color: inherit; text-underline-offset: 4px; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.page { max-width: 1200px; margin: 0 auto; background: var(--paper); border: 5px solid var(--line); padding: 14px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
-.page > *, main > * { grid-column: 1 / -1; border: 5px solid var(--line); min-width: 0; }
-
-.top { background: var(--yellow) radial-gradient(var(--dots) 1.5px, transparent 1.7px) 0 0 / 10px 10px; color: var(--black); padding: 16px 28px 36px; }
+/* One box on the page: the yellow cover. Everything below it is separated by space, not lines. */
+.page { max-width: 1200px; margin: 0 auto; background: var(--paper); padding: 14px 14px 28px; }
+main > section { padding: 92px 56px 0; }
+.top { border: 5px solid var(--line); background: var(--yellow) radial-gradient(var(--dots) 1.5px, transparent 1.7px) 0 0 / 10px 10px; color: var(--black); padding: 16px 28px 36px; }
 .strip { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-weight: 600; }
 .strip a { display: inline-flex; align-items: center; min-height: 44px; }
 #theme { width: 44px; height: 44px; border: 3px solid var(--black); border-radius: 8px; background: var(--yellow); color: var(--black); cursor: pointer; display: grid; place-items: center; }
@@ -63,29 +63,23 @@ h1 span { color: var(--name-red); }
 .phone .on-computer, .on-phone { display: none; } .phone .on-phone { display: block; }
 
 h2 { font-weight: 800; font-stretch: 110%; font-size: clamp(27px, 3.1vw, 40px); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
-.panel { background: var(--panel); display: flex; flex-direction: column; }
-.txt { padding: 26px 28px 28px; }
-.txt p { margin-top: 10px; max-width: 58ch; text-wrap: pretty; }
-.panel img { display: block; width: 100%; height: auto; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: var(--line); border-top: 5px solid var(--line); }
-.pair img { aspect-ratio: 1280 / 800; object-fit: cover; }
-.steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; background: var(--line); border-top: 5px solid var(--line); }
-.steps li { background: var(--panel); display: flex; flex-direction: column; }
-.steps h3 { font-weight: 800; font-size: 21px; line-height: 1.2; padding: 16px 18px 14px; margin-bottom: auto; }
-.steps img { border-top: 5px solid var(--line); aspect-ratio: 4 / 3; object-fit: cover; }
-
-.promise { background: var(--black); color: #fff; padding: 40px 28px; display: grid; grid-template-columns: 7fr 5fr; gap: 20px 44px; align-items: center; }
-.promise h2 { color: #ffd400; font-size: clamp(34px, 4.8vw, 62px); line-height: 1; }
+.lead { font-size: 20px; margin-top: 12px; max-width: 56ch; text-wrap: pretty; }
+main img { display: block; width: 100%; height: auto; }
+.pic { border: 1px solid var(--hair); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px; }
+.pair img { aspect-ratio: 16 / 10; object-fit: cover; }
+.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+.steps li { counter-increment: step; }
+.steps h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin-bottom: 12px; }
+.steps h3::before { content: counter(step) ". "; }
+.steps img { aspect-ratio: 4 / 3; object-fit: cover; }
+.promise p { margin-top: 14px; max-width: 56ch; font-size: 20px; }
 .promise h2 span { white-space: nowrap; }
-.promise p + p { margin-top: 14px; }
-.promise a:hover { color: #ffd400; }
 
-.last { background: var(--panel); padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 22px 28px; }
-.last img { width: 104px; height: 104px; border: 4px solid var(--black); flex: none; }
-.bubble { position: relative; flex: 1 1 260px; border: 3px solid var(--line); background: var(--paper); padding: 16px 20px; font-size: 22px; font-weight: 700; line-height: 1.25; }
-.bubble svg { position: absolute; left: -15px; top: 50%; margin-top: -10px; width: 16px; height: 20px; }
-.bubble path { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
-footer { border: 0 !important; display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 16px; padding: 2px 4px; align-items: center; }
+main > .last { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 32px; padding-bottom: 64px; }
+.last img { width: 104px; height: 104px; flex: none; }
+.bubble { flex: 1 1 260px; font-size: 26px; font-weight: 700; line-height: 1.25; }
+footer { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 16px; padding: 0 56px; align-items: center; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 footer p { margin-left: auto; }
 
@@ -95,20 +89,21 @@ footer p { margin-left: auto; }
     @keyframes file { 0% { transform: translate(-283px, 86px) scale(1); } 45% { transform: translate(-130px, -70px) rotate(-5deg); } 72% { transform: translate(0, -62px); } 100% { transform: none; } }
 }
 @media (max-width: 900px) {
-    body { padding: 10px; } .page { padding: 10px; gap: 10px; border-width: 4px; }
-    .hero { grid-template-columns: minmax(0, 1fr); } .top { padding: 12px 18px 24px; }
+    body { padding: 10px; } .page { padding: 10px 10px 20px; }
+    .hero { grid-template-columns: minmax(0, 1fr); } .top { padding: 12px 18px 24px; border-width: 4px; }
     h1 { font-size: clamp(44px, 14.5vw, 96px); }
     .art { max-width: 560px; }
-    .promise { grid-template-columns: minmax(0, 1fr); padding: 30px 20px; }
-    .txt { padding: 20px 18px 22px; } .steps h3 { font-size: 19px; } .last { padding: 20px 18px; }
+    main > section { padding: 68px 18px 0; } footer { padding: 0 18px; }
+    .pair, .steps { gap: 18px; }
 }
 @media (max-width: 600px) {
-    body { font-size: 17px; } .pitch { font-size: 18px; margin: 16px 0 18px; }
+    .pitch { font-size: 18px; margin: 16px 0 18px; } .lead, .promise p { font-size: 18px; }
     .btn { width: 100%; font-size: 19px; padding: 10px 12px; }
-    .pair { grid-template-columns: minmax(0, 1fr); }
-    .pair img { aspect-ratio: 5 / 4; } .pair .before { object-position: 100% 0; }
-    .steps { grid-template-columns: minmax(0, 1fr); }
-    .last img { width: 76px; height: 76px; } .bubble { flex-basis: 0; min-width: 0; font-size: 18px; padding: 12px 14px; }
+    main > section { padding: 60px 8px 0; } footer { padding: 0 8px; }
+    .pair, .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps { gap: 34px; }
+    .pair .before { aspect-ratio: 5 / 4; object-position: 100% 0; }
+    main > .last { padding-bottom: 40px; } .last img { width: 76px; height: 76px; } .bubble { flex-basis: 0; font-size: 21px; }
     footer p { margin-left: 0; }
 }
 </style>
@@ -136,53 +131,44 @@ footer p { margin-left: auto; }
         </div>
     </header>
 
-    <main style="display:contents">
-        <section class="panel">
-            <div class="txt">
-                <h2>Keep the article. Lose the ads.</h2>
-                <p>Later, da saves the words and the pictures. The ads, the pop-ups and the newsletter bar stay on the website.</p>
-            </div>
+    <main>
+        <section>
+            <h2>Keep the article. Lose the ads.</h2>
+            <p class="lead">Later, da saves the words and the pictures. The ads, the pop-ups and the newsletter bar stay on the website.</p>
             <div class="pair">
-                <img class="before" src="img/saved.jpg" width="1280" height="800" alt="Before: an article with three ads for shoes and a newsletter bar. A small card says Saved.">
-                <img src="img/reader.jpg" width="1280" height="800" alt="After: the same article in the reader, with nothing around it.">
+                <img class="pic before" src="img/saved.jpg" width="1280" height="800" alt="Before: an article with three ads for shoes and a newsletter bar. A small card says Saved.">
+                <img class="pic" src="img/reader.jpg" width="1280" height="800" alt="After: the same article in the reader, with nothing around it.">
             </div>
         </section>
 
-        <section class="panel">
-            <div class="txt">
-                <h2>Your computer can keep files.</h2>
-                <p>So you don't need another account to keep an article. Remove the extension and your articles are still there.</p>
-            </div>
+        <section>
+            <h2>Your computer can keep files.</h2>
+            <p class="lead">So you don't need another account to keep an article. Remove the extension and your articles are still there.</p>
             <ol class="steps">
-                <li><h3>Find an article worth keeping</h3><img src="img/step-article.jpg" width="800" height="600" loading="lazy" alt="An article on a website."></li>
-                <li><h3>Press the button</h3><img src="img/step-saved.jpg" width="800" height="600" loading="lazy" alt="A small card in the corner of the page says Saved."></li>
-                <li><h3>It's a file in your folder</h3><img src="img/step-folder.jpg" width="800" height="600" loading="lazy" alt="A folder called Saved Articles with article files in it."></li>
+                <li><h3>Find an article worth keeping</h3><img class="pic" src="img/step-article.jpg" width="800" height="600" loading="lazy" alt="An article on a website."></li>
+                <li><h3>Press the button</h3><img class="pic" src="img/step-saved.jpg" width="800" height="600" loading="lazy" alt="A small card in the corner of the page says Saved."></li>
+                <li><h3>It's a file in your folder</h3><img class="pic" src="img/step-folder.jpg" width="800" height="600" loading="lazy" alt="A folder called Saved Articles with article files in it."></li>
             </ol>
         </section>
 
-        <section class="panel">
-            <div class="txt">
-                <h2>Read them in your browser, if you like.</h2>
-                <p>Press the button on a blank tab and your articles are waiting. Or open the files in any app you want.</p>
-            </div>
+        <section>
+            <h2>Read them in your browser, if you like.</h2>
+            <p class="lead">Press the button on a blank tab and your articles are waiting. Or open the files in any app you want.</p>
             <ol class="steps">
-                <li><h3>Read it without the clutter</h3><img src="img/step-read.jpg" width="800" height="600" loading="lazy" alt="The article in the reader, with nothing around it."></li>
-                <li><h3>Highlight it, or delete bits</h3><img src="img/step-highlight.jpg" width="800" height="600" loading="lazy" alt="A highlighted sentence, with Highlight and Delete buttons below another."></li>
-                <li><h3>Mark it as read</h3><img src="img/step-done.jpg" width="800" height="600" loading="lazy" alt="The end of the article, with a Mark as read button."></li>
+                <li><h3>Read it without the clutter</h3><img class="pic" src="img/step-read.jpg" width="800" height="600" loading="lazy" alt="The article in the reader, with nothing around it."></li>
+                <li><h3>Highlight it, or delete bits</h3><img class="pic" src="img/step-highlight.jpg" width="800" height="600" loading="lazy" alt="A highlighted sentence, with Highlight and Delete buttons below another."></li>
+                <li><h3>Mark it as read</h3><img class="pic" src="img/step-done.jpg" width="800" height="600" loading="lazy" alt="The end of the article, with a Mark as read button."></li>
             </ol>
         </section>
 
         <section class="promise">
             <h2><span>No account.</span> <span>No AI.</span> <span>No tracking.</span></h2>
-            <div>
-                <p>The extension reads a page only when you press the button. There's no server for your articles to go to.</p>
-                <p><a href="privacy.html">Read the privacy policy</a> or <a href="https://github.com/coder-kuttappan/later-da">check the code</a>.</p>
-            </div>
+            <p>The extension reads a page only when you press the button. There's no server for your articles to go to. <a href="privacy.html">Read the privacy policy</a> or <a href="https://github.com/coder-kuttappan/later-da">check the code</a>.</p>
         </section>
 
         <section class="last">
             <img src="../avatar.jpg" width="104" height="104" loading="lazy" alt="Coder Kuttappan">
-            <p class="bubble"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M16.5 1 L2 10 L16.5 19"/></svg>Go on, save one. I'll hold the folder.</p>
+            <p class="bubble">Go on, save one. I'll hold the folder.</p>
             <a class="btn add" href="https://chromewebstore.google.com/detail/later-da-save-articles-to/aaopdcmlanbilmficoogeakkikehghab">Add to Chrome</a>
             <button class="btn send" type="button">Send this to my computer</button>
         </section>
