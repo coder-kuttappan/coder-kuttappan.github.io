@@ -69,10 +69,10 @@ main img { display: block; width: 100%; height: auto; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px; }
 .pair img { aspect-ratio: 16 / 10; object-fit: cover; }
 .steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
-.steps li { counter-increment: step; }
+.steps li { counter-increment: step; display: flex; flex-direction: column; }
 .steps h3 { font-weight: 600; font-size: 19px; line-height: 1.3; margin-bottom: 12px; }
 .steps h3::before { content: counter(step) ". "; }
-.steps img { aspect-ratio: 4 / 3; object-fit: cover; }
+.steps img { margin-top: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .promise p { margin-top: 14px; max-width: 56ch; font-size: 20px; }
 .promise h2 span { white-space: nowrap; }
 
@@ -93,8 +93,13 @@ footer p { margin-left: auto; }
     .hero { grid-template-columns: minmax(0, 1fr); } .top { padding: 12px 18px 24px; border-width: 4px; }
     h1 { font-size: clamp(44px, 14.5vw, 96px); }
     .art { max-width: 560px; }
-    main > section { padding: 68px 18px 0; } footer { padding: 0 18px; }
+    main > section { padding: 68px 18px 0; } footer { padding: 0 18px; } footer p { margin-left: 0; }
     .pair, .steps { gap: 18px; }
+}
+/* Tablets, and phones held sideways: words and picture stay side by side, so the button is on the first screen */
+@media (min-width: 601px) and (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 28px; padding-top: 4px; }
+    h1 { font-size: 6.4vw; } .pitch { font-size: 18px; margin: 12px 0 14px; } .btn { font-size: 18px; min-height: 52px; padding: 8px 18px; }
 }
 @media (max-width: 600px) {
     .pitch { font-size: 18px; margin: 16px 0 18px; } .lead, .promise p { font-size: 18px; }
@@ -102,10 +107,9 @@ footer p { margin-left: auto; }
     main > section { padding: 60px 8px 0; } footer { padding: 0 8px; }
     .pair, .steps { grid-template-columns: minmax(0, 1fr); }
     .steps { gap: 34px; }
-    .pair .before { aspect-ratio: 5 / 4; object-position: 100% 0; }
     main > .last { padding-bottom: 40px; } .last img { width: 76px; height: 76px; } .bubble { flex-basis: 0; font-size: 21px; }
-    footer p { margin-left: 0; }
 }
+@media (max-width: 360px) { .btn { font-size: 17px; } }
 </style>
 </head>
 <body>
@@ -125,7 +129,7 @@ footer p { margin-left: auto; }
                 <a class="btn add" href="https://chromewebstore.google.com/detail/later-da-save-articles-to/aaopdcmlanbilmficoogeakkikehghab">Add to Chrome</a>
                 <button class="btn send" type="button">Send this to my computer</button>
                 <p class="where on-computer">Free. No account.</p>
-                <p class="where on-phone">Free. It works in Chrome on a computer, not on a phone.</p>
+                <p class="where on-phone">Free. It works in Chrome on a computer, not on a phone or tablet.</p>
             </div>
             <svg class="art" viewBox="586 60 786 440" role="img" aria-label="An article leaves a web page full of ads and drops into a folder"><g transform="translate(-32 0)"><rect x="640" y="96" width="330" height="368" fill="#e4e0d6" stroke="#151515" stroke-width="7"/><path d="M640 96h330v38H640z" fill="#151515"/><g fill="#ffd400"><circle cx="661" cy="115" r="6"/><circle cx="681" cy="115" r="6"/><circle cx="701" cy="115" r="6"/></g><g transform="translate(660 152)"><rect width="290" height="54" fill="#e63a2e" stroke="#151515" stroke-width="5"/><text x="145" y="40" font-size="38" font-family="Anek Latin" font-weight="800" fill="#fff" text-anchor="middle">AD</text></g><rect x="660" y="224" width="186" height="160" fill="none" stroke="#151515" stroke-width="4" stroke-dasharray="11 8"/><g transform="translate(864 224)"><rect width="86" height="74" fill="#e63a2e" stroke="#151515" stroke-width="5"/><text x="43" y="50" font-size="38" font-family="Anek Latin" font-weight="800" fill="#fff" text-anchor="middle">AD</text></g><g transform="translate(864 312)"><rect width="86" height="72" fill="#e63a2e" stroke="#151515" stroke-width="5"/><text x="43" y="49" font-size="38" font-family="Anek Latin" font-weight="800" fill="#fff" text-anchor="middle">AD</text></g><g transform="translate(622 402)"><rect width="366" height="82" fill="#1d3b8b" stroke="#151515" stroke-width="5"/><rect x="20" y="20" width="190" height="13" fill="#fff"/><rect x="20" y="45" width="130" height="18" fill="#ffd400"/><path d="M320 28l24 24M344 28l-24 24" stroke="#fff" stroke-width="7"/></g><path d="M996 262h34v-24l44 42-44 42v-24h-34z" fill="#151515"/><g transform="translate(1096 0) scale(1.72)"><path d="M12 284V160h51.68l14 16h70.32v108z" fill="#a8231a" stroke="#151515" stroke-width="5" stroke-linejoin="round"/><g class="sheet"><rect x="29.68" y="42" width="100.64" height="222" fill="#fff" stroke="#151515" stroke-width="5"/><svg x="42.68" y="55" width="74.64" height="37" viewBox="0 0 120 60" preserveAspectRatio="xMidYMid slice"><rect width="120" height="60" fill="#9fc3c0"/><circle cx="94" cy="16" r="8" fill="#f6d46b"/><path d="M0 34Q30 18 60 32T120 28V60H0Z" fill="#5f8f7b"/><path d="M0 46Q34 34 68 45T120 41V60H0Z" fill="#3c6b58"/><path d="M26 60V38l12-9 12 9v22Z" fill="#f3ead8"/><path d="M22 40 38 27l16 13-3 3-13-10-13 10Z" fill="#b5492f"/><path d="M35 47h7v13h-7Z" fill="#5b3b28"/></svg><rect x="42.68" y="105" width="61.2048" height="11" fill="#151515"/><rect x="42.68" y="126" width="74.64" height="5" fill="#151515" opacity=".45"/><rect x="42.68" y="138" width="67.176" height="5" fill="#151515" opacity=".45"/><rect x="42.68" y="150" width="74.64" height="5" fill="#151515" opacity=".45"/><rect x="42.68" y="162" width="59.712" height="5" fill="#151515" opacity=".45"/></g><path d="M5 202h150l-9 82h-132z" fill="#e63a2e" stroke="#151515" stroke-width="5" stroke-linejoin="round"/><svg x="51" y="214" width="58" height="58" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="6" fill="#ffd400" stroke="#151515" stroke-width="6"/><path d="M14 13h11v28h15v11H14z" fill="#151515"/><path d="M42 40h11v10q0 7-9 9v-6q3-1 3-3h-5z" fill="#b01d17"/></svg></g></g></svg>
         </div>
@@ -167,7 +171,7 @@ footer p { margin-left: auto; }
         </section>
 
         <section class="last">
-            <img src="../avatar.jpg" width="104" height="104" loading="lazy" alt="Coder Kuttappan">
+            <img src="img/kuttappan.jpg" width="104" height="104" loading="lazy" alt="Coder Kuttappan">
             <p class="bubble">Go on, save one. I'll hold the folder.</p>
             <a class="btn add" href="https://chromewebstore.google.com/detail/later-da-save-articles-to/aaopdcmlanbilmficoogeakkikehghab">Add to Chrome</a>
             <button class="btn send" type="button">Send this to my computer</button>
