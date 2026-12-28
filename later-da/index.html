@@ -69,8 +69,10 @@ h2 { font-weight: 800; font-stretch: 110%; font-size: clamp(27px, 3.1vw, 40px); 
 .panel img { display: block; width: 100%; height: auto; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: var(--line); border-top: 5px solid var(--line); }
 .pair img { aspect-ratio: 1280 / 800; object-fit: cover; }
-.half { grid-column: span 6 !important; }
-.half img { border-bottom: 5px solid var(--line); aspect-ratio: 16 / 10; object-fit: cover; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; background: var(--line); border-top: 5px solid var(--line); }
+.steps li { background: var(--panel); display: flex; flex-direction: column; }
+.steps h3 { font-weight: 800; font-size: 21px; line-height: 1.2; padding: 16px 18px 14px; margin-bottom: auto; }
+.steps img { border-top: 5px solid var(--line); aspect-ratio: 4 / 3; object-fit: cover; }
 
 .promise { background: var(--black); color: #fff; padding: 40px 28px; display: grid; grid-template-columns: 7fr 5fr; gap: 20px 44px; align-items: center; }
 .promise h2 { color: #ffd400; font-size: clamp(34px, 4.8vw, 62px); line-height: 1; }
@@ -97,16 +99,15 @@ footer p { margin-left: auto; }
     .hero { grid-template-columns: minmax(0, 1fr); } .top { padding: 12px 18px 24px; }
     h1 { font-size: clamp(44px, 14.5vw, 96px); }
     .art { max-width: 560px; }
-    .half { grid-column: 1 / -1 !important; }
     .promise { grid-template-columns: minmax(0, 1fr); padding: 30px 20px; }
-    .txt { padding: 20px 18px 22px; } .last { padding: 20px 18px; }
+    .txt { padding: 20px 18px 22px; } .steps h3 { font-size: 19px; } .last { padding: 20px 18px; }
 }
 @media (max-width: 600px) {
     body { font-size: 17px; } .pitch { font-size: 18px; margin: 16px 0 18px; }
     .btn { width: 100%; font-size: 19px; padding: 10px 12px; }
     .pair { grid-template-columns: minmax(0, 1fr); }
     .pair img { aspect-ratio: 5 / 4; } .pair .before { object-position: 100% 0; }
-    .half img { aspect-ratio: 5 / 4; } .half .files { object-position: 12% 50%; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
     .last img { width: 76px; height: 76px; } .bubble { flex-basis: 0; min-width: 0; font-size: 18px; padding: 12px 14px; }
     footer p { margin-left: 0; }
 }
@@ -138,8 +139,8 @@ footer p { margin-left: auto; }
     <main style="display:contents">
         <section class="panel">
             <div class="txt">
-                <h2>The shoes don't get saved.</h2>
-                <p>You looked at them once. Now they follow you into every article. Later, da keeps the words and the pictures, and leaves the ads where they are.</p>
+                <h2>Keep the article. Lose the ads.</h2>
+                <p>Later, da saves the words and the pictures. The ads, the pop-ups and the newsletter bar stay on the website.</p>
             </div>
             <div class="pair">
                 <img class="before" src="img/saved.jpg" width="1280" height="800" alt="Before: an article with three ads for shoes and a newsletter bar. A small card says Saved.">
@@ -147,19 +148,28 @@ footer p { margin-left: auto; }
             </div>
         </section>
 
-        <section class="panel half">
-            <img class="files" src="img/files.jpg" width="1280" height="800" loading="lazy" alt="A folder called Saved Articles with six article files in it.">
+        <section class="panel">
             <div class="txt">
-                <h2>Your computer can already keep a file.</h2>
-                <p>So you don't need another account to keep an article on someone else's cloud. Remove the extension and your articles are still there.</p>
+                <h2>Your computer can keep files.</h2>
+                <p>So you don't need another account to keep an article. Remove the extension and your articles are still there.</p>
             </div>
+            <ol class="steps">
+                <li><h3>Find an article worth keeping</h3><img src="img/step-article.jpg" width="800" height="600" loading="lazy" alt="An article on a website."></li>
+                <li><h3>Press the button</h3><img src="img/step-saved.jpg" width="800" height="600" loading="lazy" alt="A small card in the corner of the page says Saved."></li>
+                <li><h3>It's a file in your folder</h3><img src="img/step-folder.jpg" width="800" height="600" loading="lazy" alt="A folder called Saved Articles with article files in it."></li>
+            </ol>
         </section>
-        <section class="panel half">
-            <img src="img/highlight.jpg" width="1280" height="800" loading="lazy" alt="Two highlighted sentences in an article, with Highlight and Delete buttons.">
+
+        <section class="panel">
             <div class="txt">
-                <h2>Mark the good bits. Delete the rest.</h2>
-                <p>Press the button on a blank tab to open your reader. What you highlight is saved in your own file.</p>
+                <h2>Read them in your browser, if you like.</h2>
+                <p>Press the button on a blank tab and your articles are waiting. Or open the files in any app you want.</p>
             </div>
+            <ol class="steps">
+                <li><h3>Read it without the clutter</h3><img src="img/step-read.jpg" width="800" height="600" loading="lazy" alt="The article in the reader, with nothing around it."></li>
+                <li><h3>Highlight it, or delete bits</h3><img src="img/step-highlight.jpg" width="800" height="600" loading="lazy" alt="A highlighted sentence, with Highlight and Delete buttons below another."></li>
+                <li><h3>Mark it as read</h3><img src="img/step-done.jpg" width="800" height="600" loading="lazy" alt="The end of the article, with a Mark as read button."></li>
+            </ol>
         </section>
 
         <section class="promise">
